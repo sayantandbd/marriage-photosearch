@@ -4,3 +4,10 @@ data/index.f32.bin
 # scratch from local testing
 __test.html
 __testimg/
+
+# camera RAWs kept locally for building the share card — 12MB each, and Netlify
+# would serve them as public downloads. assets/og-source.jpg is the rendered
+# copy the card is actually built from.
+*.NEF
+*.CR2
+*.ARW

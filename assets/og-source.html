@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Bodoni+Moda:opsz,wght@6..96,600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #1a0705; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  .shot {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 34%;
+  }
+  /* Faces stay legible up top; the bottom goes dark enough to carry type. */
+  .scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom,
+        rgba(26,7,5,.62) 0%, rgba(26,7,5,.22) 26%,
+        rgba(26,7,5,.58) 54%, rgba(26,7,5,.9) 78%, rgba(22,6,4,.97) 100%);
+  }
+  .frame {
+    position: absolute; inset: 20px; border: 1.5px solid rgba(214,162,74,.5);
+    border-radius: 3px; pointer-events: none;
+  }
+  .sri {
+    position: absolute; top: 44px; left: 0; right: 0; text-align: center;
+    font-family: 'Tiro Bangla', serif; font-size: 21px; letter-spacing: .1em;
+    color: #f0d9a4; text-shadow: 0 2px 12px rgba(0,0,0,.8);
+  }
+  .foot {
+    position: absolute; left: 0; right: 0; bottom: 48px; text-align: center;
+    padding: 0 90px;
+  }
+  .names {
+    font-family: 'Bodoni Moda', serif; font-variation-settings: 'opsz' 30;
+    font-weight: 600; font-size: 25px; letter-spacing: .13em; text-transform: uppercase;
+    color: #f0d28a; text-shadow: 0 2px 16px rgba(0,0,0,.9);
+  }
+  .rule {
+    width: 190px; height: 1px; margin: 16px auto 18px;
+    background: linear-gradient(to right, transparent, rgba(214,162,74,.85), transparent);
+    position: relative;
+  }
+  .rule::after {
+    content: '✦'; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    font-size: 12px; line-height: 1; color: #e8b85c; padding: 3px 10px;
+    background: radial-gradient(closest-side, rgba(22,6,4,.9), rgba(22,6,4,0));
+  }
+  h1 {
+    font-family: 'Playfair Display', serif; font-weight: 600; font-size: 86px;
+    line-height: 1; letter-spacing: -.015em; color: #fffaf1;
+    text-shadow: 0 3px 24px rgba(0,0,0,.75);
+  }
+  h1 em {
+    font-family: 'Great Vibes', cursive; font-style: normal; font-weight: 400;
+    font-size: 1.14em; line-height: .8; color: #e8b85c;
+  }
+  .sub {
+    margin-top: 20px; font-family: 'Jost', sans-serif; font-weight: 400;
+    font-size: 25px; letter-spacing: .01em; color: rgba(252,246,236,.92);
+    text-shadow: 0 2px 14px rgba(0,0,0,.8);
+  }
+</style></head>
+<body>
+  <div class="card">
+    <img class="shot" src="og-source.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="frame"></div>
+    <p class="sri">॥ শুভ বিবাহ ॥</p>
+    <div class="foot">
+      <p class="names">Madhumita &amp; Sayantan</p>
+      <div class="rule"></div>
+      <h1>Find your <em>photos</em></h1>
+      <p class="sub">Take one selfie — we'll pull out every photo you are in</p>
+    </div>
+  </div>
+</body></html>

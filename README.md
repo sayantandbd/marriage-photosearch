@@ -134,11 +134,51 @@ python3 -m http.server 8000
 - Check the two paths that are easy to forget: a photo with no face in it, and
   a search that finds nothing.
 
+## The share card
+
+The link gets pasted into WhatsApp, so the preview is part of the product.
+`assets/og.jpg` is that preview: 1200x630, ~180KB, built from
+`assets/og-source.html` over `assets/og-source.jpg` (a 2400px render of
+`DSC_5372.NEF`, since the RAW itself is gitignored — 12MB that Netlify would
+otherwise serve as a public download).
+
+WhatsApp is the fussiest of the crawlers, and `index.html` is written for it:
+
+- **absolute URLs.** It will not resolve a relative `og:image`. Every URL in
+  the head is fully qualified, which means the domain is hard-coded — change
+  `marriage-photosearch.netlify.app` in all six places if the site moves.
+- **declared dimensions.** Without `og:image:width` / `og:image:height` it can
+  fall back to the small square thumbnail instead of the wide card.
+- **a small file.** It fetches the image on a phone, so the card is kept under
+  ~200KB rather than shipping a 1MB PNG.
+- **a centre-safe composition.** Some clients crop the card square. Both faces
+  and all the type sit inside the middle 630x630, so either crop works.
+
+To rebuild it after editing `assets/og-source.html`:
+
+```sh
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+"$CHROME" --headless --disable-gpu --hide-scrollbars \
+  --allow-file-access-from-files --force-device-scale-factor=2 \
+  --virtual-time-budget=6000 --window-size=1200,630 \
+  --screenshot=/tmp/og-2x.png "file://$PWD/assets/og-source.html"
+sips -z 630 1200 /tmp/og-2x.png --out /tmp/og.png
+sips -s format jpeg -s formatOptions 78 /tmp/og.png --out assets/og.jpg
+```
+
+It renders at 2x and downsamples because the display face has fine hairlines
+that alias badly at 1x. Afterwards, paste the link into
+[Facebook's debugger](https://developers.facebook.com/tools/debug/) to force a
+re-scrape; WhatsApp keeps its own cache for about a week, so a changed card on
+an unchanged URL may not show up immediately.
+
 ## Layout
 
 ```
 index.html              guest SPA
 admin.html              one-time indexer
+assets/og.jpg           the WhatsApp/link share card, 1200x630
+assets/og-source.html   the card's source, rendered by headless Chrome
 css/styles.css          mobile-first; invitation palette, sturdier display face
 js/config.js            copy, thresholds, shared MODEL_ID
 js/drive.js             folder crawl, URL builders

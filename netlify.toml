@@ -17,6 +17,14 @@
   [headers.values]
     Cache-Control = "public, max-age=300, must-revalidate"
 
+# The share card. WhatsApp, iMessage and the rest re-fetch it whenever someone
+# pastes the link, so it is worth caching hard; a new card means a new filename
+# (or a purge), not an edit in place.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 [[headers]]
   for = "/admin.html"
   [headers.values]
