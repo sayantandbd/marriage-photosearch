@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find your photos · Madhumita &amp; Sayantan</title>
+<meta name="description" content="Take a selfie and we'll pick your photos out of the wedding album. Your photo never leaves your phone.">
+<meta name="theme-color" content="#2b0f0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madhumita ✦ Sayantan">
+<meta property="og:title" content="Find your photos from the wedding">
+<meta property="og:description" content="One selfie and we'll pull your photos out of the album. Nothing is uploaded — the matching happens on your phone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232b0f0c'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23d6a24a'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Great+Vibes&family=Jost:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════ Hero · say the objective in one breath ══════════ -->
+  <header class="hero">
+    <div class="hero-mandala" data-alpona="mandala" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="hero-sri">॥ শুভ বিবাহ ॥</p>
+      <h1 class="display">Find your <em>photos</em></h1>
+      <p class="hero-names">Madhumita &amp; Sayantan</p>
+      <p class="hero-dates">25 &amp; 27 November 2026</p>
+      <p class="hero-lede">
+        The wedding album is huge. Show us your face and we will pull out
+        every photo you are in — ready to download.
+      </p>
+
+      <ol class="how">
+        <li><b>1</b> Take a selfie</li>
+        <li><b>2</b> We search the album</li>
+        <li><b>3</b> Save your photos</li>
+      </ol>
+
+      <a class="btn btn--gold btn--block hero-cta" href="#stepPick">Start — it takes a second</a>
+      <p class="hero-safe">Your selfie never leaves your phone</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ══════════ Step 1 · your face ══════════ -->
+    <section class="step" id="stepPick">
+      <div class="card pick">
+        <p class="orn" aria-hidden="true">✦</p>
+        <h2 class="display display--sm">Your face, just once</h2>
+        <p class="lede">
+          A clear, front-facing photo works best. You can add another angle
+          afterwards to find even more.
+        </p>
+
+        <div class="pick-actions">
+          <button class="btn btn--gold btn--lg btn--block" id="btnCam">Take a selfie</button>
+          <button class="btn btn--line btn--lg btn--block" id="btnFile">Choose a photo</button>
+        </div>
+
+        <div class="drop" id="drop">or drop a photo here</div>
+
+        <div class="shots" id="shots"></div>
+        <p class="adm-hint" id="pickErr" role="alert" hidden></p>
+
+        <p class="ready" id="ready" role="status"></p>
+
+        <p class="privacy hand">your photo never leaves your phone</p>
+        <p class="privacy-sub">
+          The matching runs here, in this browser. Nothing is uploaded, and we
+          store no faces — ours or yours.
+        </p>
+      </div>
+
+      <!-- Sticky on phones, so the next step is never off-screen. -->
+      <div class="go" id="goWrap" hidden>
+        <button class="btn btn--ink btn--lg btn--block" id="btnGo">Find my photos →</button>
+      </div>
+    </section>
+
+    <!-- ══════════ Step 2 · searching ══════════ -->
+    <section class="step" id="stepBusy" hidden>
+      <div class="card busy">
+        <div class="busy-alpona" data-alpona="mandala" aria-hidden="true"></div>
+        <h2 class="display display--sm">Looking through the album</h2>
+        <ul class="busy-stages" id="stages">
+          <li data-stage="models">Loading the face models <span class="busy-pct"></span></li>
+          <li data-stage="index">Fetching the album index <span class="busy-pct"></span></li>
+          <li data-stage="match">Matching your face <span class="busy-pct"></span></li>
+        </ul>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+    </section>
+
+    <!-- ══════════ Step 3 · results ══════════ -->
+    <section class="step" id="stepRes" hidden>
+      <div class="res-head" id="resHead">
+        <p class="orn" aria-hidden="true">✦</p>
+        <p class="eyebrow">Found you in</p>
+        <p class="res-count" id="resCount">0</p>
+        <p class="res-sub" id="resSub">photos</p>
+        <p class="res-tip">Tap a photo to see it big and download it.</p>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="empty" hidden>
+        <h3 class="display display--sm">Nothing yet</h3>
+        <p class="lede">We could not place your face in the album. Worth trying:</p>
+        <ul>
+          <li>A brighter, front-facing photo — no sunglasses, nothing covering your face.</li>
+          <li>Add a second selfie from a slight angle.</li>
+        </ul>
+      </div>
+
+      <div class="pick-actions res-actions">
+        <button class="btn btn--line btn--block" id="btnAgain">Try another photo</button>
+        <a class="btn btn--line btn--block" id="btnAlbum" hidden>Open the full album</a>
+      </div>
+
+      <!-- ══════════ Thank you ══════════ -->
+      <section class="thanks">
+        <p class="orn" aria-hidden="true">✦</p>
+        <p class="thanks-big hand">Thank you for being there</p>
+        <p class="thanks-note">
+          The photos came out beautifully, and that is mostly your doing — the
+          laughter in these frames is yours. Thank you for coming, and please
+          keep your blessings coming our way.
+        </p>
+        <p class="thanks-tag">
+          Posting one? Do not forget to tag us —
+          <a href="https://instagram.com/sayantandbd" target="_blank" rel="noopener">@sayantandbd</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://instagram.com/madhumita_sen97" target="_blank" rel="noopener">@madhumita_sen97</a>
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <!-- ══════════ Footer ══════════ -->
+  <footer class="foot">
+    <div class="wrap">
+      <p class="orn" aria-hidden="true">✦</p>
+      <p class="foot-sign">
+        <span class="hand">with love,</span>
+        <span class="bangla foot-names">মধুমিতা ও সায়ন্তন</span>
+      </p>
+      <p class="foot-note">Faces are matched on your own device.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ Camera sheet ══════════ -->
+<dialog class="cam" id="cam" aria-label="Take a selfie">
+  <div class="cam-stage">
+    <video class="cam-video" id="camVideo" playsinline muted></video>
+    <div class="cam-guide" aria-hidden="true"><div class="cam-oval"></div></div>
+    <p class="cam-hint" id="camHint" role="status"></p>
+  </div>
+  <p class="cam-err" id="camErr" role="alert" hidden></p>
+  <div class="cam-bar">
+    <button class="btn btn--onDark" id="camCancel">Cancel</button>
+    <button class="cam-shutter" id="camShoot" disabled aria-label="Take the photo"></button>
+    <button class="btn btn--onDark" id="camFile">Use a file</button>
+  </div>
+</dialog>
+
+<!-- ══════════ Lightbox ══════════ -->
+<dialog class="lightbox" id="lb" aria-label="Photo">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <div class="lb-stage">
+    <img class="lb-img" id="lbImg" alt="">
+    <div class="lb-box" id="lbBox" hidden></div>
+  </div>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <div class="lb-bar">
+    <a class="btn btn--gold btn--lg" id="lbDown" download>Download this photo</a>
+    <span class="lb-count" id="lbCount"></span>
+    <p class="lb-thanks">Thank you for coming — please tag us, @sayantandbd &amp; @madhumita_sen97</p>
+  </div>
+</dialog>
+
+<script src="js/vendor/face-api.js"></script>
+<script src="js/alpona.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/drive.js" defer></script>
+<script src="js/engine.js" defer></script>
+<script src="js/match.js" defer></script>
+<script src="js/camera.js" defer></script>
+<script src="js/ui.js" defer></script>
+</body>
+</html>

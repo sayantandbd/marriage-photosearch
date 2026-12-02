@@ -1,0 +1,6 @@
+.DS_Store
+# the unquantised index admin.html can emit for verification — never shipped
+data/index.f32.bin
+# scratch from local testing
+__test.html
+__testimg/

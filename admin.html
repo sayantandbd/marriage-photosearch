@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Build the index · Photo finder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232b0f0c'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23d6a24a'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page">
+  <main class="wrap adm">
+    <p class="eyebrow">Photo finder · one-time setup</p>
+    <h1 class="display display--sm">Build the index</h1>
+    <p class="lede">
+      Point this at the album folder once. It reads every photo, works out where
+      the faces are, and hands you two files to drop into <code>data/</code>.
+      Guests never open this page.
+    </p>
+
+    <div class="adm-grid" style="margin-top:32px">
+      <div>
+        <label for="folder">Drive folder link or id</label>
+        <input type="text" id="folder" placeholder="https://drive.google.com/drive/folders/…" spellcheck="false">
+        <p class="adm-hint">
+          The folder must be shared with <b>Anyone with the link</b>, otherwise
+          listing it will come back empty. Subfolders are walked automatically.
+          Only <code>.jpg</code> and <code>.jpeg</code> files are indexed —
+          anything else in the folder is ignored.
+        </p>
+      </div>
+      <div>
+        <label for="key">Google API key</label>
+        <input type="password" id="key" placeholder="AIza…" spellcheck="false" autocomplete="off">
+        <p class="adm-hint">
+          Needs the Drive API enabled. Restrict it to your site's referrer. It is
+          kept in this browser's localStorage and is never written into the
+          guest page — <code>index.html</code> ships no key at all.
+        </p>
+      </div>
+    </div>
+
+    <div class="adm-actions">
+      <button class="btn btn--ink" id="btnStart">Start fresh</button>
+      <button class="btn btn--line" id="btnResume">Resume</button>
+      <button class="btn btn--line" id="btnStop" disabled>Stop</button>
+    </div>
+
+    <div class="bar" style="margin-top:26px"><i id="bar"></i></div>
+
+    <dl class="adm-stats">
+      <div class="adm-stat"><dt>JPEGs found</dt><dd id="st-found">0</dd></div>
+      <div class="adm-stat"><dt>Indexed</dt><dd id="st-done">0</dd></div>
+      <div class="adm-stat"><dt>Faces</dt><dd id="st-faces">0</dd></div>
+      <div class="adm-stat"><dt>Faces too small</dt><dd id="st-tiny">0</dd></div>
+      <div class="adm-stat"><dt>Failed</dt><dd id="st-failed">0</dd></div>
+      <div class="adm-stat"><dt>Time left</dt><dd id="st-eta">—</dd></div>
+    </dl>
+
+    <div class="adm-log" id="admLog" aria-live="polite"></div>
+
+    <div class="adm-actions">
+      <button class="btn btn--gold" id="btnSave" disabled>Download index.bin + manifest.json</button>
+      <button class="btn btn--line" id="btnSaveF32">Also Float32, to check quantisation</button>
+    </div>
+
+    <p class="adm-hint" style="margin-top:22px">
+      Put <code>index.bin</code> and <code>manifest.json</code> in
+      <code>data/</code> and redeploy. The guest page keys its cache on the
+      manifest's <code>builtAt</code>, so a rebuild invalidates the old one on
+      its own. The Float32 copy is only for the check described in the README —
+      do not ship it.
+    </p>
+  </main>
+</div>
+
+<script src="js/vendor/face-api.js"></script>
+<script src="js/config.js" defer></script>
+<script src="js/drive.js" defer></script>
+<script src="js/engine.js" defer></script>
+<script src="js/admin.js" defer></script>
+</body>
+</html>
