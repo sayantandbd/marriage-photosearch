@@ -85,18 +85,20 @@ Against that gap, the bands in `js/config.js` behave like this:
 
 | band | distance | genuine matches caught | strangers admitted |
 |---|---|---|---|
-| strict | 0.45 | 11 / 11 | 0 |
-| **balanced** (default) | **0.58** | **11 / 11** | **0** |
-| **wide** (guest option) | **0.68** | **11 / 11** | **3** |
+| **strict** (default) | **0.45** | **11 / 11** | **0** |
+| balanced (guest option) | 0.58 | 11 / 11 | 0 |
+| wide (guest option) | 0.68 | 11 / 11 | 3 |
 
-The results screen has a **Balanced / Wide** switch and opens on **Balanced**
-(`defaultMode` in `js/config.js`), which caught every genuine match with no
-stranger at all. A guest who would rather sift a few look-alikes than miss a
-photo can flip to **Wide**: it reaches past the gap and lets the occasional
-look-alike through, so hits beyond `likely` carry a small *maybe you* badge on
-the tile. Under Balanced the page says how many more Wide would add. The search
-itself always runs out to Wide, so switching is instant and needs no re-match.
-`strict` is kept only because `Match.band()` still uses it.
+The results screen has a **Strict / Balanced / Wide** switch and opens on
+**Strict** (`defaultMode` in `js/config.js`), or on **Balanced** when Strict
+finds fewer than four photos: guests found the wider bands
+returned too many photos, and Strict still caught every genuine match in
+calibration, with the most margin from strangers. A guest who thinks photos are
+missing can step out to **Balanced**, or to **Wide**, which reaches past the gap
+and lets the occasional look-alike through, so hits beyond `likely` carry a
+small *maybe you* badge on the tile. Under Strict and Balanced the page says how
+many more the next band would add. The search itself always runs out to Wide,
+so switching is instant and needs no re-match.
 
 These numbers come from five sample photos, so treat them as calibration rather
 than a guarantee. Expect roughly 75–85% recall on a real album: small, profile,

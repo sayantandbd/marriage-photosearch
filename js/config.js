@@ -18,11 +18,11 @@ const PHOTOS = {
 
   /* Euclidean distance between two 128-d face descriptors. Lower = stricter.
 
-     The guest page has a Balanced / Wide switch on the results. Balanced (the
-     default) shows hits out to `likely`; Wide shows everything out to `maybe`,
-     for a guest who would rather sift a few look-alikes than miss a photo, and
-     marks the hits beyond `likely` as "maybe you" on the tile. `strong` is kept
-     because Match.band() still uses it.
+     The guest page has a Strict / Balanced / Wide switch on the results.
+     Strict (the default — guests found the wider bands returned too much)
+     shows hits out to `strong`; Balanced out to `likely`; Wide everything out
+     to `maybe`, for a guest who would rather sift a few look-alikes than miss a
+     photo, and marks the hits beyond `likely` as "maybe you" on the tile.
 
      Measured on real photos, comparing a selfie-style crop against that same
      face in the album: genuine matches landed at 0.21-0.39, while two different
@@ -33,8 +33,9 @@ const PHOTOS = {
      look-alike, and those are the tiles that carry the badge. */
   thresholds: { strong: 0.45, likely: 0.58, maybe: 0.68 },
 
-  // Which of the two the results open on: "balanced" (to `likely`) or "wide" (to `maybe`).
-  defaultMode: "balanced",
+  // Which band the results open on: "strict" (to `strong`), "balanced" (to `likely`) or "wide" (to `maybe`).
+  // When Strict finds fewer than four photos, a search opens on Balanced instead.
+  defaultMode: "strict",
 
   // More angles means better recall: the distance kept is the best of them all.
   maxSelfies: 3,

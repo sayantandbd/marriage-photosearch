@@ -7,7 +7,7 @@
 (() => {
   const $ = id => document.getElementById(id);
 
-  const S = { shots: [], hits: [], view: [], at: 0, mode: PHOTOS.defaultMode || "balanced" };
+  const S = { shots: [], hits: [], view: [], at: 0, mode: PHOTOS.defaultMode || "strict" };
 
   /* ── Paper grain, made once on a canvas (as on the invitation) ────────── */
   function makeGrain() {
@@ -152,6 +152,12 @@
       setStage("match", "done");
       setBar(1);
       console.info(`matched ${Match.stats().faces} faces in ${(performance.now() - t0).toFixed(1)}ms`);
+      /* Each new search opens on the default band, but Strict with fewer than
+         four photos looks too thin, so open on Balanced instead. The guest
+         can still switch back. */
+      S.mode = PHOTOS.defaultMode || "strict";
+      if (S.mode === "strict" &&
+          S.hits.filter(h => h.dist <= PHOTOS.thresholds.strong).length < 4) S.mode = "balanced";
       render();
       show("res");
     } catch (e) {
@@ -186,19 +192,24 @@
   }
 
   function render() {
-    /* The search already stops at the widest band; Balanced trims it back to
-       `likely`, where no stranger was seen in calibration. */
-    const all = S.mode === "wide" ? S.hits
-      : S.hits.filter(h => h.dist <= PHOTOS.thresholds.likely);
+    /* The search already stops at the widest band; Strict and Balanced trim it
+       back to `strong` and `likely`, so switching never re-runs the match. */
+    const cutFor = m => m === "strict" ? PHOTOS.thresholds.strong
+      : m === "balanced" ? PHOTOS.thresholds.likely : Infinity;
+    const within = m => S.hits.filter(h => h.dist <= cutFor(m));
+    const all = within(S.mode);
     S.view = all;
 
     for (const b of $("mode").querySelectorAll(".mode-opt")) {
       b.setAttribute("aria-checked", String(b.dataset.mode === S.mode));
     }
-    const extra = S.hits.length - S.hits.filter(h => h.dist <= PHOTOS.thresholds.likely).length;
+    const next = { strict: "balanced", balanced: "wide" }[S.mode];
+    const extra = next ? within(next).length - all.length : 0;
+    const label = { balanced: "Balanced", wide: "Wide" }[next];
     $("modeNote").textContent = S.mode === "wide"
       ? "Wide also shows close look-alikes, marked “maybe you”."
-      : extra ? `Wide would show ${extra} more possible ${extra === 1 ? "match" : "matches"}.` : "";
+      : extra ? `${label} would show ${extra} more possible ${extra === 1 ? "match" : "matches"}.`
+      : S.mode === "strict" ? "Only your closest matches." : "";
 
     // "Found you in 0 photos" reads badly; the empty block below says it better.
     $("resHead").hidden = !all.length;
