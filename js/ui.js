@@ -7,7 +7,7 @@
 (() => {
   const $ = id => document.getElementById(id);
 
-  const S = { shots: [], hits: [], view: [], at: 0 };
+  const S = { shots: [], hits: [], view: [], at: 0, mode: PHOTOS.defaultMode || "balanced" };
 
   /* ── Paper grain, made once on a canvas (as on the invitation) ────────── */
   function makeGrain() {
@@ -173,9 +173,8 @@
     img.alt = hit.photo.name || "A photo from the wedding";
     img.onload = () => img.classList.add("in");
     a.append(img);
-    /* Matching is always at its widest now, which does let the occasional
-       look-alike through. The furthest band says so on the tile rather than
-       asking the guest to understand a strictness control. */
+    /* Only Wide reaches this band, and it does let the occasional look-alike
+       through, so those tiles say so. */
     if (Match.band(hit.dist) === "maybe") {
       const b = document.createElement("span");
       b.className = "tile-badge";
@@ -187,9 +186,19 @@
   }
 
   function render() {
-    // Everything the search returned — it already stops at the widest band.
-    const all = S.hits;
+    /* The search already stops at the widest band; Balanced trims it back to
+       `likely`, where no stranger was seen in calibration. */
+    const all = S.mode === "wide" ? S.hits
+      : S.hits.filter(h => h.dist <= PHOTOS.thresholds.likely);
     S.view = all;
+
+    for (const b of $("mode").querySelectorAll(".mode-opt")) {
+      b.setAttribute("aria-checked", String(b.dataset.mode === S.mode));
+    }
+    const extra = S.hits.length - S.hits.filter(h => h.dist <= PHOTOS.thresholds.likely).length;
+    $("modeNote").textContent = S.mode === "wide"
+      ? "Wide also shows close look-alikes, marked “maybe you”."
+      : extra ? `Wide would show ${extra} more possible ${extra === 1 ? "match" : "matches"}.` : "";
 
     // "Found you in 0 photos" reads badly; the empty block below says it better.
     $("resHead").hidden = !all.length;
@@ -272,6 +281,9 @@
     $("btnFile").onclick = async () => { const f = await Camera.pick(false); if (f) addShot(f); };
     $("btnGo").onclick = run;
     $("btnAgain").onclick = () => { show("pick"); err(""); };
+    for (const b of $("mode").querySelectorAll(".mode-opt")) {
+      b.onclick = () => { if (S.mode !== b.dataset.mode) { S.mode = b.dataset.mode; render(); } };
+    }
 
     // Drop zone, plus paste for anyone on a laptop.
     const drop = $("drop");
