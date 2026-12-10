@@ -86,17 +86,20 @@ Against that gap, the bands in `js/config.js` behave like this:
 | band | distance | genuine matches caught | strangers admitted |
 |---|---|---|---|
 | **strict** (default) | **0.45** | **11 / 11** | **0** |
-| balanced (guest option) | 0.58 | 11 / 11 | 0 |
-| wide (guest option) | 0.68 | 11 / 11 | 3 |
+| balanced (guest option) | 0.52 | 11 / 11 | 0 |
+| wide (guest option) | 0.60 | 11 / 11 | 0 |
 
 The results screen has a **Strict / Balanced / Wide** switch and opens on
 **Strict** (`defaultMode` in `js/config.js`), or on **Balanced** when Strict
 finds fewer than four photos: guests found the wider bands
 returned too many photos, and Strict still caught every genuine match in
 calibration, with the most margin from strangers. A guest who thinks photos are
-missing can step out to **Balanced**, or to **Wide**, which reaches past the gap
-and lets the occasional look-alike through, so hits beyond `likely` carry a
-small *maybe you* badge on the tile. Under Strict and Balanced the page says how
+missing can step out to **Balanced**, or to **Wide**. Wide used to reach 0.68, past the gap, and
+returned far too many photos (3 strangers in calibration); it now stops at 0.60,
+just short of the 0.611 stranger floor. Hits beyond `likely` sit closest to that
+floor, so they carry a small *maybe you* badge on the tile. When Balanced already
+finds more than 20 photos (`wideMaxBalanced` in `js/config.js`), the Wide option
+is hidden altogether: that guest has plenty, and Wide would only add look-alikes. Under Strict and Balanced the page says how
 many more the next band would add. The search itself always runs out to Wide,
 so switching is instant and needs no re-match.
 
@@ -132,7 +135,7 @@ python3 -m http.server 8000
 - **Also Float32** in `admin.html` writes an unquantised copy of the index.
   Searching against both should select the same photos; measured error on real
   descriptors is a mean of 0.0011 and a worst case of 0.0042, against thresholds
-  of 0.45-0.68. Do not ship that file.
+  of 0.45-0.60. Do not ship that file.
 - Check the camera on iOS Safari and Android Chrome, including **declining**
   the permission — it must fall back to the file picker.
 - Check the two paths that are easy to forget: a photo with no face in it, and

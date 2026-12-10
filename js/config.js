@@ -27,15 +27,22 @@ const PHOTOS = {
      Measured on real photos, comparing a selfie-style crop against that same
      face in the album: genuine matches landed at 0.21-0.39, while two different
      people never came closer than 0.611 (with faces under admin.js MIN_FACE
-     excluded; 0.555 without, which is what that filter buys). So 0.58 caught
-     every genuine match with no stranger at all (Balanced), and 0.68 (Wide)
-     deliberately reaches past that gap: it will occasionally admit a
-     look-alike, and those are the tiles that carry the badge. */
-  thresholds: { strong: 0.45, likely: 0.58, maybe: 0.68 },
+     excluded; 0.555 without, which is what that filter buys).
+
+     Wide used to run out to 0.68, past that gap, and returned far too many
+     photos. It now stops at 0.60, just short of the 0.611 stranger floor, so
+     it is the most a search will ever show while still admitting no measured
+     stranger. Balanced sits at 0.52, midway between Strict and Wide, still well
+     clear of every genuine match (0.39 at worst). Hits beyond `likely` keep the
+     "maybe you" badge: they are the closest to the gap. */
+  thresholds: { strong: 0.45, likely: 0.52, maybe: 0.60 },
 
   // Which band the results open on: "strict" (to `strong`), "balanced" (to `likely`) or "wide" (to `maybe`).
   // When Strict finds fewer than four photos, a search opens on Balanced instead.
   defaultMode: "strict",
+
+  // When Balanced already finds more than this many photos, the Wide option is hidden.
+  wideMaxBalanced: 20,
 
   // More angles means better recall: the distance kept is the best of them all.
   maxSelfies: 3,

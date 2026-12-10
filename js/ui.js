@@ -179,8 +179,8 @@
     img.alt = hit.photo.name || "A photo from the wedding";
     img.onload = () => img.classList.add("in");
     a.append(img);
-    /* Only Wide reaches this band, and it does let the occasional look-alike
-       through, so those tiles say so. */
+    /* Only Wide reaches this band, the hits closest to the stranger floor,
+       so those tiles say so. */
     if (Match.band(hit.dist) === "maybe") {
       const b = document.createElement("span");
       b.className = "tile-badge";
@@ -197,17 +197,23 @@
     const cutFor = m => m === "strict" ? PHOTOS.thresholds.strong
       : m === "balanced" ? PHOTOS.thresholds.likely : Infinity;
     const within = m => S.hits.filter(h => h.dist <= cutFor(m));
+    /* A guest who already has plenty under Balanced gains nothing from Wide
+       but look-alikes, so past the cap the Wide option goes away. */
+    const noWide = within("balanced").length > (PHOTOS.wideMaxBalanced ?? 20);
+    if (noWide && S.mode === "wide") S.mode = "balanced";
     const all = within(S.mode);
     S.view = all;
 
     for (const b of $("mode").querySelectorAll(".mode-opt")) {
       b.setAttribute("aria-checked", String(b.dataset.mode === S.mode));
+      if (b.dataset.mode === "wide") b.hidden = noWide;
     }
-    const next = { strict: "balanced", balanced: "wide" }[S.mode];
+    const next = noWide && S.mode === "balanced" ? null
+      : { strict: "balanced", balanced: "wide" }[S.mode];
     const extra = next ? within(next).length - all.length : 0;
     const label = { balanced: "Balanced", wide: "Wide" }[next];
     $("modeNote").textContent = S.mode === "wide"
-      ? "Wide also shows close look-alikes, marked “maybe you”."
+      ? "Wide adds the less certain matches, marked “maybe you”."
       : extra ? `${label} would show ${extra} more possible ${extra === 1 ? "match" : "matches"}.`
       : S.mode === "strict" ? "Only your closest matches." : "";
 
