@@ -7,7 +7,7 @@
 
    Measured on real descriptors, components reach ±0.55, giving a step of
    0.0043; across 253 real pairs the resulting distance error came out at a
-   mean of 0.0011 and a worst case of 0.0042. Against thresholds of 0.45-0.60
+   mean of 0.0011 and a worst case of 0.0042. Against thresholds of 0.40-0.60
    that is free, and it cuts the download 4x: ~900KB for 7000 faces instead of
    3.6MB of Float32.
 

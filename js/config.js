@@ -32,10 +32,11 @@ const PHOTOS = {
      Wide used to run out to 0.68, past that gap, and returned far too many
      photos. It now stops at 0.60, just short of the 0.611 stranger floor, so
      it is the most a search will ever show while still admitting no measured
-     stranger. Balanced sits at 0.52, midway between Strict and Wide, still well
-     clear of every genuine match (0.39 at worst). Hits beyond `likely` keep the
-     "maybe you" badge: they are the closest to the gap. */
-  thresholds: { strong: 0.45, likely: 0.52, maybe: 0.60 },
+     stranger. Strict and Balanced were then narrowed further, to 0.40 and 0.47:
+     Strict now sits just past the worst genuine match measured (0.389), so it
+     shows only near-certain photos, and Balanced leaves a little room beyond
+     that. Hits beyond `likely` keep the "maybe you" badge. */
+  thresholds: { strong: 0.40, likely: 0.47, maybe: 0.60 },
 
   // Which band the results open on: "strict" (to `strong`), "balanced" (to `likely`) or "wide" (to `maybe`).
   // When Strict finds fewer than four photos, a search opens on Balanced instead.

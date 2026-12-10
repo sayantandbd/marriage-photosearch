@@ -85,8 +85,8 @@ Against that gap, the bands in `js/config.js` behave like this:
 
 | band | distance | genuine matches caught | strangers admitted |
 |---|---|---|---|
-| **strict** (default) | **0.45** | **11 / 11** | **0** |
-| balanced (guest option) | 0.52 | 11 / 11 | 0 |
+| **strict** (default) | **0.40** | **11 / 11** | **0** |
+| balanced (guest option) | 0.47 | 11 / 11 | 0 |
 | wide (guest option) | 0.60 | 11 / 11 | 0 |
 
 The results screen has a **Strict / Balanced / Wide** switch and opens on
@@ -135,7 +135,7 @@ python3 -m http.server 8000
 - **Also Float32** in `admin.html` writes an unquantised copy of the index.
   Searching against both should select the same photos; measured error on real
   descriptors is a mean of 0.0011 and a worst case of 0.0042, against thresholds
-  of 0.45-0.60. Do not ship that file.
+  of 0.40-0.60. Do not ship that file.
 - Check the camera on iOS Safari and Android Chrome, including **declining**
   the permission — it must fall back to the file picker.
 - Check the two paths that are easy to forget: a photo with no face in it, and
