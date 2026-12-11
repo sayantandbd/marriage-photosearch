@@ -153,11 +153,14 @@
       setBar(1);
       console.info(`matched ${Match.stats().faces} faces in ${(performance.now() - t0).toFixed(1)}ms`);
       /* Each new search opens on the default band, but Strict with fewer than
-         four photos looks too thin, so open on Balanced instead. The guest
-         can still switch back. */
+         `balancedBelow` photos looks too thin, so open on Balanced instead.
+         The guest can still switch back. */
       S.mode = PHOTOS.defaultMode || "strict";
+      if (S.mode === "wide" && !PHOTOS.showWide) S.mode = "balanced";
       if (S.mode === "strict" &&
-          S.hits.filter(h => h.dist <= PHOTOS.thresholds.strong).length < 4) S.mode = "balanced";
+          S.hits.filter(h => h.dist <= PHOTOS.thresholds.strong).length < (PHOTOS.balancedBelow ?? 5)) {
+        S.mode = "balanced";
+      }
       render();
       show("res");
     } catch (e) {
@@ -196,20 +199,19 @@
        back to `strong` and `likely`, so switching never re-runs the match. */
     const cutFor = m => m === "strict" ? PHOTOS.thresholds.strong
       : m === "balanced" ? PHOTOS.thresholds.likely : Infinity;
-    const within = m => S.hits.filter(h => h.dist <= cutFor(m));
-    /* A guest who already has plenty under Balanced gains nothing from Wide
-       but look-alikes, so past the cap the Wide option goes away. */
-    const noWide = within("balanced").length > (PHOTOS.wideMaxBalanced ?? 20);
-    if (noWide && S.mode === "wide") S.mode = "balanced";
+    /* Hits arrive sorted closest first, so each mode keeps its best
+       `maxPhotos` and drops the rest. */
+    const cap = m => (PHOTOS.maxPhotos || {})[m] ?? Infinity;
+    const within = m => S.hits.filter(h => h.dist <= cutFor(m)).slice(0, cap(m));
+    if (!PHOTOS.showWide && S.mode === "wide") S.mode = "balanced";
     const all = within(S.mode);
     S.view = all;
 
     for (const b of $("mode").querySelectorAll(".mode-opt")) {
       b.setAttribute("aria-checked", String(b.dataset.mode === S.mode));
-      if (b.dataset.mode === "wide") b.hidden = noWide;
+      if (b.dataset.mode === "wide") b.hidden = !PHOTOS.showWide;
     }
-    const next = noWide && S.mode === "balanced" ? null
-      : { strict: "balanced", balanced: "wide" }[S.mode];
+    const next = { strict: "balanced", balanced: PHOTOS.showWide ? "wide" : null }[S.mode];
     const extra = next ? within(next).length - all.length : 0;
     const label = { balanced: "Balanced", wide: "Wide" }[next];
     $("modeNote").textContent = S.mode === "wide"

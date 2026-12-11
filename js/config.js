@@ -39,11 +39,15 @@ const PHOTOS = {
   thresholds: { strong: 0.40, likely: 0.47, maybe: 0.60 },
 
   // Which band the results open on: "strict" (to `strong`), "balanced" (to `likely`) or "wide" (to `maybe`).
-  // When Strict finds fewer than four photos, a search opens on Balanced instead.
+  // When Strict finds fewer than `balancedBelow` photos, a search opens on Balanced instead.
   defaultMode: "strict",
+  balancedBelow: 5,
 
-  // When Balanced already finds more than this many photos, the Wide option is hidden.
-  wideMaxBalanced: 20,
+  // Most photos each mode shows: the closest ones, best match first.
+  maxPhotos: { strict: 20, balanced: 100 },
+
+  // The Wide option is hidden from guests; set true to offer it again.
+  showWide: false,
 
   // More angles means better recall: the distance kept is the best of them all.
   maxSelfies: 3,

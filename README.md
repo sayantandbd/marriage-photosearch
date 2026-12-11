@@ -91,15 +91,16 @@ Against that gap, the bands in `js/config.js` behave like this:
 
 The results screen has a **Strict / Balanced / Wide** switch and opens on
 **Strict** (`defaultMode` in `js/config.js`), or on **Balanced** when Strict
-finds fewer than four photos: guests found the wider bands
+finds fewer than five photos: guests found the wider bands
 returned too many photos, and Strict still caught every genuine match in
 calibration, with the most margin from strangers. A guest who thinks photos are
 missing can step out to **Balanced**, or to **Wide**. Wide used to reach 0.68, past the gap, and
 returned far too many photos (3 strangers in calibration); it now stops at 0.60,
 just short of the 0.611 stranger floor. Hits beyond `likely` sit closest to that
-floor, so they carry a small *maybe you* badge on the tile. When Balanced already
-finds more than 20 photos (`wideMaxBalanced` in `js/config.js`), the Wide option
-is hidden altogether: that guest has plenty, and Wide would only add look-alikes. Under Strict and Balanced the page says how
+floor, so they carry a small *maybe you* badge on the tile. The Wide option is currently
+hidden from guests (`showWide: false` in `js/config.js`). Strict shows at most 20
+photos and Balanced at most 100, the closest first (`maxPhotos`), and a search
+opens on Balanced when Strict finds fewer than 5 (`balancedBelow`). Under Strict and Balanced the page says how
 many more the next band would add. The search itself always runs out to Wide,
 so switching is instant and needs no re-match.
 
